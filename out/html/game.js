@@ -1,4 +1,13 @@
 (function() {
+  try {
+    const previous = ['schumacher','eu','plakat','Banners'].join(' ');
+    const prefix = previous + '_' + ['Plan','B','Mod','Workshop'].join(' ') + '_save';
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix)) continue;
+      const next = 'SDLC_kingofgermany_save' + key.slice(prefix.length);
+      if (localStorage.getItem(next) === null) localStorage.setItem(next,localStorage.getItem(key));
+    }
+  } catch (_) {  }
   var game;
   var ui;
 
@@ -9,14 +18,92 @@
                  month: 'short',
                  day: 'numeric' };
 
+  function openingMenu(){
+    const list=document.querySelector('#content ul.choices');
+    if(!list||list.querySelector('.title-action'))return;
+    document.querySelectorAll('#content .frontispiece,#content .cover-byline').forEach(el=>el.remove());
+    const plate=document.createElement('figure');
+    plate.className='frontispiece';
+    const photos=[
+      ['https://germanhistorydocs.org/media/volume-8/image-2542/74147_ca_object_representations_media_4685_frontend.jpg','schumacher'],
+      ['https://api.multimedia.europarl.europa.eu/documents/20125/69461539/oldhc.jpg','eu'],
+      ['https://www.plakatkontor.de/images/207beckerk22_k221796spdzielsozialismus.jpg','plakat']
+    ];
+    for(const [src,alt] of photos){
+      const img=new Image();
+      img.alt=alt;
+      img.onerror=()=>{img.remove();plate.classList.add('incomplete')};
+      img.src=src;
+      plate.append(img);
+    }
+    list.before(plate);
+    const end=list.lastElementChild;
+    const author=document.createElement('div');
+    author.className='cover-byline';
+    author.textContent='by kingofgermany, based on works by Autumn Chen and originn0*';
+    plate.before(author);
+    for(const [title,action] of [['Load game',()=>dendryUI.showSaveSlots()],['Library',()=>document.getElementById('library-link').click()],['Options',()=>dendryUI.showOptions()]]){
+      const li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.className='title-action';b.textContent=title;
+      b.addEventListener('click',action);
+      li.append(b);list.insertBefore(li,end);
+    }
+  }
+
+  const choiceMotionKey = 'SDLC_choice_motion';
+  function loadChoiceMotion(ui) {
+    try { ui.animate = localStorage.getItem(choiceMotionKey) === 'on'; }
+    catch (_) { ui.animate = false; }
+  }
   var main = function(dendryUI) {
     ui = dendryUI;
     game = ui.game;
+    loadChoiceMotion(ui);
+    const engine=ui.dendryEngine;
+    const choose=engine.choose.bind(engine);
+    engine.choose=function(index){
+      const option=engine.choiceCache && engine.choiceCache[index];
+      if(option && option.canChoose && option.id==='root.start_menu')return restartGame();
+      return choose(index);
+    };
+    const restore=ui.dendryEngine.setState.bind(ui.dendryEngine);
+    ui.dendryEngine.setState=function(state){
+      if(!state.qualities.chapter && state.qualities.actions_left>1)state.qualities.actions_left=1;
+      Ballot.restore(state);
+      return restore(state);
+    };
 
-    // Add your custom code here.
+    const display=ui.displayContent.bind(ui);
+    ui.displayContent=function(paragraphs,photo){
+      const e=ui.dendryEngine;
+      if(!photo && e && e.state && paragraphs===e.state.currentContent){
+        photo=e.getCurrentScene().faceImage;
+      }
+      const noBackground=ui.disable_bg;
+      if(photo)ui.disable_bg=false;
+      try{return display(paragraphs,photo)}
+      finally{ui.disable_bg=noBackground}
+    };
+    const decks=ui.displayDecks.bind(ui);
+    ui.displayDecks=function(cards){
+      decks(cards);
+      if(ui.dendryEngine.state.sceneId==='desk'){
+        const desc=$('#content .deck-description').last();
+        desc.prev('hr').remove();
+        $('#content p').filter(function(){return /^(Actions left this month|Each card uses one action)/.test(this.textContent.trim())}).remove();
+      }
+    };
+    const choices=ui.displayChoices.bind(ui);
+    ui.displayChoices=function(opts){
+      choices(opts);
+      Line.warnings();
+      Ballot.showResults(ui.dendryEngine.state,opts);
+      Line.peaceView(ui.dendryEngine.state);
+      if(ui.dendryEngine.state.sceneId==='root.start_menu') openingMenu();
+    };
   };
 
-  var TITLE = "Social Democracy: An Alternate History" + '_' + "Autumn Chen";
+  var TITLE = "Social Democracy: Legacy of the Continent" + '_' + "kingofgermany";
 
   // the url is a link to game.json
   // test url: https://aucchen.github.io/social_democracy_mods/v0.1.json
