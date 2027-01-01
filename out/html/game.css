@@ -1195,3 +1195,86 @@ th {
 .progress-text {
   margin-top: 10px;
 }
+
+
+/* ----------------------------------------------------------
+    landing page
+---------------------------------------------------------- */
+
+body.cover{margin:0}
+body.cover:not(.plain-paper) #bg2::before{
+ background:#4a4134 url("https://www.tip-berlin.de/wp-content/uploads/2024/02/imago0101629622h-scaled.jpg") center center/cover no-repeat;
+}
+body.cover #page{padding:clamp(12px,3vh,36px) 0 20px}
+body.cover #page>header{display:none}
+body.cover #mid_panel{margin:0}
+body.cover main:not(.reading){
+ width:min(94vw,620px,80vh);min-width:min(94vw,420px);margin:auto;
+}
+body.cover #page main #content{
+ font-size:clamp(16px,2.35vh,20px);max-width:none;overflow:visible;
+ color:#402f1b;padding:0;background:none;box-shadow:none;
+}
+body.cover #content h1{
+ position:relative;isolation:isolate;text-align:center;margin:0;
+ letter-spacing:.075em;font-size:1.54em;line-height:1.12;font-weight:bold;
+ padding:.58em .1em .12em;text-shadow:1px 1px 2px #fff9ed;
+}
+body.cover #content h1::before{
+ content:"";position:absolute;z-index:-1;inset:0 -5% 0;
+ background:linear-gradient(90deg,transparent,#faf5e9ed 20%,#fbf7ecf7 50%,#faf5e9ed 80%,transparent);
+}
+body.cover #content h2{
+ position:relative;isolation:isolate;text-align:center;margin:0;
+ letter-spacing:.1
+   em;font-size:1.54em;line-height:1;font-weight:bold;
+ padding:.05em .1em .12em;text-shadow:1px 1px 2px #fff9ed;
+}
+body.cover #content h2::before{
+ content:"";position:absolute;z-index:-1;inset:0 -5% 0;
+ background:linear-gradient(90deg,transparent,#faf5e9ed 20%,#fbf7ecf7 50%,#faf5e9ed 80%,transparent);
+}
+body.cover #content .cover-byline{
+ display:block;text-align:center;text-indent:0;
+ font:normal .83em/1.25 NV Jost,serif;padding:.12em 0 1em;letter-spacing:0;margin:0 -5%;background:linear-gradient(90deg,transparent,#faf5e9ed 20%,#fbf7ecf7 50%,#faf5e9ed 80%,transparent)
+}
+.frontispiece{
+ position:relative;overflow:hidden;isolation:isolate;background:#35271c;
+ box-sizing:border-box;display:block;margin:0 auto .64em;
+ aspect-ratio:1.82;border:2px solid #251d14;box-shadow:1px 2px 7px #0006;
+}
+#content .frontispiece img{margin:0;padding:0;border:0;max-width:none;position:absolute;display:block;object-fit:cover;float:none}
+#content .frontispiece img:nth-child(1){inset:0 auto auto 0;width:64%;height:64%;object-position:50% 55%}
+#content .frontispiece img:nth-child(2){inset:auto auto 0 0;width:64%;height:55%;object-position:45% 0%;clip-path:polygon(0 19%,100% 0,100% 100%,0 100%)}
+#content .frontispiece img:nth-child(3){inset:0 0 0 auto;height:100%;width:48%;object-position:50% 28%;clip-path:polygon(21% 0,100% 0,100% 100%,0 100%)}
+.frontispiece:not(.incomplete):after{
+ content:"";position:absolute;left:55.8%;width:2.4%;top:-5%;height:110%;
+ transform:skewX(-10.4deg);background:linear-gradient(90deg,#111100 33%,#9a221b 33% 66%,#ffcc00 66%);
+}
+#content .frontispiece.incomplete{display:flex}
+#content .frontispiece.incomplete img{position:static;clip-path:none;flex:1;min-width:0;height:100%}
+.frontispiece:empty{display:none}
+body.cover #content ul.choices{
+ background:linear-gradient(90deg,#fff7e342,#fff8e9f2 40%,#fff8e9f2 60%,#fff7e342),url("https://www.fes.de/index.php?eID=dumpFile&t=p&p=1523669&token=372fcf7d19e6d3e17853ce598b17754d7d4356127babb02406abe1d5d824f13a") center 46%/cover,#ede6d8;
+ border:1px solid #514233;border-radius:2px;text-align:center;margin:0;box-shadow:0 2px 7px #0005
+}
+body.cover #content ul.choices li{padding:0;border-bottom:1px solid #61443292}
+body.cover #content ul.choices li:last-child{border-bottom:none}
+body.cover #content ul.choices a,body.cover .title-action{
+ display:block;box-sizing:border-box;width:100%;color:#810d08;
+ padding:.45em 0;line-height:1.25;text-align:center;
+ font-family:NV Jost,serif;font-size:1em;text-shadow:0 1px 2px #fff;
+ background:none;border:0;cursor:pointer
+}
+body.cover #content ul.choices li:first-child a{font-weight:bold}
+body.cover #content ul.choices li:is(:hover,:focus-within){background:#fff7e38f;backdrop-filter:blur(3px)}
+body.cover.plain-paper #content ul.choices{background:#f3f3f3}
+@media(max-width:540px){
+ body.cover #page{padding-top:6vh}
+ body.cover #content h1{font-size:1.34em}
+ body.cover #content h1::before{background:linear-gradient(90deg,transparent,#f7f3e5ed 12% 88%,transparent);inset:0 -3% 0}
+ body.cover #content .cover-byline{margin:0 -3%;background:linear-gradient(90deg,transparent,#f7f3e5ed 12% 88%,transparent)}
+ body.cover #content ul.choices :is(a,button){padding:.72em 0}
+}
+
+/* ---------------------------------------------------------- */
